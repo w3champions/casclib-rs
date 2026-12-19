@@ -24,9 +24,11 @@ pub enum CascError {
 
 impl CascError {
     unsafe fn from_last_error() -> Self {
-        match casclib::GetCascError() {
-            casclib_sys::ERROR_FILE_NOT_FOUND => CascError::FileNotFound,
-            v => CascError::Code(v),
+        unsafe {
+            match casclib::GetCascError() {
+                casclib_sys::ERROR_FILE_NOT_FOUND => CascError::FileNotFound,
+                v => CascError::Code(v),
+            }
         }
     }
 }

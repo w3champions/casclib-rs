@@ -3,13 +3,7 @@ name = "casclib-sys"
 version = "0.3.0"
 authors = ["Flux Xu <fluxxu@gmail.com>"]
 build = "build.rs"
-edition = "2018"
-
-[dependencies]
-libc = "0.2.191"
+edition = "2024"
 
 [build-dependencies]
 cmake = "0.1.58"
-
-[target.'cfg(windows)'.dependencies]
-winapi = { version = "0.3.9", features = ["winerror", "winbase"] }
