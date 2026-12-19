@@ -29,7 +29,7 @@
       # invalidate this hash and nix will print the new one.
       rustToolchain = fenix.packages.${system}.fromToolchainFile {
         file = ./rust-toolchain.toml;
-        sha256 = "sha256-gh/xTkxKHL4eiRXzWv8KP7vfjSk61Iq48x47BEDFgfk=";
+        sha256 = "sha256-W3A3rtdDaQW5yOvFr5JVTfngRUCKKUqPCPIW/3aH0nM=";
       };
 
       # rustPlatform.buildRustPackage uses nixpkgs's rustc by default, which

@@ -7,6 +7,7 @@
     clippy::missing_safety_doc,
     clippy::ptr_offset_with_cast,
     clippy::redundant_static_lifetimes,
+    clippy::manual_div_ceil,
     clippy::too_many_arguments,
     clippy::unnecessary_cast,
     clippy::useless_transmute,

@@ -24,9 +24,11 @@ pub enum CascError {
 
 impl CascError {
     unsafe fn from_last_error() -> Self {
-        match casclib::GetCascError() {
-            casclib_sys::ERROR_FILE_NOT_FOUND => CascError::FileNotFound,
-            v => CascError::Code(v),
+        unsafe {
+            match casclib::GetCascError() {
+                casclib_sys::ERROR_FILE_NOT_FOUND => CascError::FileNotFound,
+                v => CascError::Code(v),
+            }
         }
     }
 }
@@ -63,9 +65,7 @@ pub fn open<P: AsRef<Path>>(path: P) -> Result<Storage, CascError> {
     #[cfg(target_os = "windows")]
     let cpath = {
         use widestring::U16CString;
-        U16CString::from_os_str(path.as_ref())
-            .map_err(|_| CascError::InvalidPath)?
-            .into_vec()
+        U16CString::from_os_str(path.as_ref()).map_err(|_| CascError::InvalidPath)?
     };
     let handle = unsafe {
         let mut handle: HANDLE = ptr::null_mut();
@@ -229,11 +229,7 @@ impl<'a> Iterator for FindIterator<'a> {
                     handle,
                     &mut self.data as *mut casclib::CASC_FIND_DATA,
                 );
-                if ok {
-                    Some(self.get_entry())
-                } else {
-                    None
-                }
+                if ok { Some(self.get_entry()) } else { None }
             },
         }
     }

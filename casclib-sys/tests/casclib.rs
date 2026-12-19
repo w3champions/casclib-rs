@@ -1,5 +1,4 @@
 extern crate casclib_sys;
-extern crate libc;
 
 // Hardcodes a Windows path and calls raw FFI directly; LPCTSTR's underlying
 // type is platform-dependent (`*const u16` on Windows with UNICODE,
