@@ -67,7 +67,6 @@ pub fn open<P: AsRef<Path>>(path: P) -> Result<Storage, CascError> {
         use widestring::U16CString;
         U16CString::from_os_str(path.as_ref())
             .map_err(|_| CascError::InvalidPath)?
-            .into_vec()
     };
     let handle = unsafe {
         let mut handle: HANDLE = ptr::null_mut();

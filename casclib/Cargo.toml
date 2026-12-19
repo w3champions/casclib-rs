@@ -8,4 +8,4 @@ edition = "2024"
 casclib-sys = { path = "../casclib-sys" }
 
 [target.'cfg(windows)'.dependencies]
-widestring = "0.4"
+widestring = "1.2.1"
